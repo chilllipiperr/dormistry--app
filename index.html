@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dormistry Mobile App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Popup -->
+    <div id="app-offer-popup" class="offer-popup"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:3000; align-items:center; justify-content:center;">
+        <div class="popup-box"
+            style="background:var(--white); padding:2rem; border-radius:25px; text-align:center; position:relative; max-width:320px; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+            <button onclick="closeAppPopup()"
+                style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:1.2rem; cursor:pointer;"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div style="font-size:2.5rem; margin-bottom:1rem; color:var(--accent-olive);"><i
+                    class="fa-solid fa-graduation-cap"></i></div>
+            <h2 style="font-size:1.5rem; margin-bottom:8px;">College Special! 🎓</h2>
+            <p style="font-size:0.95rem; color:var(--muted-sage); margin-bottom:1.5rem;">Sign up with your
+                <strong>college ID</strong> and get an <strong>extra 16% off</strong> your first order!</p>
+            <button class="btn btn-primary" style="width:100%;" onclick="closeAppPopup()">Claim Discount</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Screens Container -->
+        <div id="screen-container">
+            <!-- Screens will be injected here by JS -->
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchScreen('home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('categories')">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('cart')">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="app-cart-count">0</span>
+                <span>Cart</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('profile')">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Bot Trigger -->
+    <div class="bot-trigger" onclick="toggleAppBot()">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <!-- App Bot Window -->
+    <div class="app-bot-window" id="app-bot">
+        <div class="bot-header">
+            <h3>DormiBot 🤖</h3>
+            <button onclick="toggleAppBot()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="bot-messages" id="bot-messages">
+            <div class="msg bot">Hi! I'm your Dormistry assistant. How can I help?</div>
+        </div>
+        <div class="bot-input">
+            <input type="text" id="bot-query" placeholder="Ask me anything..." onkeypress="handleBotInput(event)">
+            <i class="fa-solid fa-paper-plane" onclick="sendBotMsg()"></i>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
